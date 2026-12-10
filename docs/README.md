@@ -176,7 +176,7 @@ web-components-samples/
 このプロジェクトで使用している主要な技術：
 
 - **パッケージマネージャー**: pnpm 10.12.3
-- **Node.js**: 24.3.0
+- **Node.js**: 24.24.0
 - **ビルドツール**: Vite 7.3.0
 - **TypeScript**: Strict mode
 - **React**: 19.2.3
