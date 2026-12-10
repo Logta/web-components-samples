@@ -21,12 +21,12 @@
   },
   "dependencies": {
     "@melt-ui/svelte": "^0.86.6",
-    "svelte": "^5.57.3"
+    "svelte": "^5.60.2"
   },
   "devDependencies": {
     "@melt-ui/pp": "^0.3.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@tsconfig/svelte": "^5.0.8",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
     "typescript": "catalog:",
     "vite": "catalog:"
   }

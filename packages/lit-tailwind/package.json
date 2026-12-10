@@ -36,19 +36,19 @@
   },
   "dependencies": {
     "@lit/react": "^1.0.8",
-    "@zag-js/core": "^1.47.0",
-    "@zag-js/dialog": "^1.47.0",
-    "@zag-js/menu": "^1.47.0",
-    "@zag-js/toggle": "^1.47.0",
-    "@zag-js/types": "^1.47.0",
+    "@zag-js/core": "^1.49.1",
+    "@zag-js/dialog": "^1.49.1",
+    "@zag-js/menu": "^1.49.1",
+    "@zag-js/toggle": "^1.49.1",
+    "@zag-js/types": "^1.49.1",
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "catalog:",
     "react": "catalog:",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "catalog:",
     "vite": "catalog:"
   },
