@@ -22,7 +22,6 @@ const meta: Meta<LitTailwindCounterProps> = {
     count: {
       control: 'number',
       description: 'Current count value',
-      defaultValue: 0,
     },
   },
 };

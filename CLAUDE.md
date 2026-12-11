@@ -393,7 +393,7 @@ mise clean              # ビルド成果物削除
 ## 技術スタック
 
 - **パッケージマネージャー**: pnpm
-- **Node.js**: 24.3.0
+- **Node.js**: 24.24.0
 - **ビルドツール**: Vite
 - **TypeScript**: Strict mode
 - **React**: 19.2.3

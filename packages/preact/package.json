@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
-    "preact": "^11.1.0",
+    "preact": "^11.3.0",
     "preact-custom-element": "^4.6.0"
   },
   "devDependencies": {
