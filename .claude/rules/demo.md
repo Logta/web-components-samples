@@ -177,7 +177,7 @@ import '@web-components-samples/lit';
 
 ### 前提条件
 
-- Ruby 4.0.9
+- Ruby 4.0.10
 - Rails 8.1以上
 - pnpm（Web Componentsのビルド用）
 
