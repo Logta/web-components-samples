@@ -10,6 +10,7 @@
     "build": "pnpm -r build",
     "preview": "pnpm -r preview",
     "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "format": "biome format --write .",

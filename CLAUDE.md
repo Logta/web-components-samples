@@ -319,6 +319,13 @@ mise clean              # ビルド成果物削除
 - **解決策**: React Demo を React 18 にダウングレードし、Vite 設定で `dedupe: ['react', 'react-dom']` を追加
 - **詳細**: [docs/troubleshooting/react-multiple-instances.md](docs/troubleshooting/react-multiple-instances.md)
 
+#### 問題 9: Vanilla 版で1回のクリックが複数回処理される
+
+- **状況**: ボタンのイベントが2回発火する、ドロップダウンが最初のクリックで開かない、付け直したカウンターが2以上増える
+- **原因**: `connectedCallback` でのイベントリスナーの重複登録
+- **解決策**: 登録先の要素を作る場所（`render()` または `constructor`）で1回だけ登録する
+- **詳細**: [docs/troubleshooting/vanilla-duplicate-event-listeners.md](docs/troubleshooting/vanilla-duplicate-event-listeners.md)
+
 ### トラブルシューティング文書の追加方法
 
 新しい問題に遭遇した場合、以下のテンプレートに従ってドキュメントを作成してください：

@@ -274,6 +274,13 @@ mise clean              # ビルド成果物削除
 - **解決策**: Reactではスロットは自動でマッピングされないため、手動で実装する必要がある。`useEffect` を使ってDOMからスロット要素を取得し、Stateにセットする。
 - **詳細**: [docs/architecture/explanation-framework-slot-handling.md](docs/architecture/explanation-framework-slot-handling.md)
 
+#### 問題 8: Vanilla 版で1回のクリックが複数回処理される
+
+- **状況**: ボタンのイベントが2回発火する、ドロップダウンが最初のクリックで開かない、付け直したカウンターが2以上増える
+- **原因**: `connectedCallback` でのイベントリスナーの重複登録
+- **解決策**: 登録先の要素を作る場所（`render()` または `constructor`）で1回だけ登録する
+- **詳細**: [docs/troubleshooting/vanilla-duplicate-event-listeners.md](docs/troubleshooting/vanilla-duplicate-event-listeners.md)
+
 ### トラブルシューティング文書の追加方法
 
 新しい問題に遭遇した場合、以下のテンプレートに従ってドキュメントを作成してください：

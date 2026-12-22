@@ -7,6 +7,8 @@ class MyCounter extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
+    // 付け直しで重複しないよう、接続時ではなく生成時に1回だけ登録（イベント委譲）
+    this.shadowRoot.addEventListener('click', this.handleClick.bind(this));
   }
 
   static get observedAttributes(): string[] {
@@ -15,8 +17,6 @@ class MyCounter extends HTMLElement {
 
   connectedCallback(): void {
     this.render();
-    // イベント委譲で親要素にリスナーを1回だけ登録
-    this.shadowRoot.addEventListener('click', this.handleClick.bind(this));
   }
 
   private handleClick(event: Event): void {

@@ -22,7 +22,6 @@ class VanillaDropdown extends HTMLElement {
 
   connectedCallback(): void {
     this.render();
-    this.setupEventListeners();
   }
 
   disconnectedCallback(): void {
