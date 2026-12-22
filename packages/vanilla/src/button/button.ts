@@ -14,7 +14,6 @@ class VanillaButton extends HTMLElement {
 
   connectedCallback(): void {
     this.render();
-    this.setupEventListeners();
   }
 
   private setupEventListeners(): void {

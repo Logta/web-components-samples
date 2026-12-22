@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>リスナーの登録回数の確認</title>
+  </head>
+  <body>
+    <vanilla-button label="Click"></vanilla-button>
+    <vanilla-dropdown options='[{"label":"A","value":"a"}]'></vanilla-dropdown>
+    <my-counter count="1"></my-counter>
+    <pre id="result"></pre>
+    <script type="module">
+      import '/src/index.ts';
+
+      const click = (host, selector) => host.shadowRoot.querySelector(selector).click();
+      const reconnect = (element) => {
+        element.remove();
+        document.body.prepend(element);
+      };
+      const result = {};
+
+      const button = document.querySelector('vanilla-button');
+      let clicks = 0;
+      button.addEventListener('button-click', () => clicks++);
+      click(button, 'button');
+      result.buttonAfterConnect = clicks;
+      clicks = 0;
+      reconnect(button);
+      click(button, 'button');
+      result.buttonAfterReconnect = clicks;
+
+      const dropdown = document.querySelector('vanilla-dropdown');
+      const isOpen = () => dropdown.shadowRoot.querySelector('.dropdown__menu--open') !== null;
+      result.dropdownOpen = [isOpen()];
+      click(dropdown, '.dropdown__button');
+      result.dropdownOpen.push(isOpen());
+      click(dropdown, '.dropdown__button');
+      result.dropdownOpen.push(isOpen());
+
+      const counter = document.querySelector('my-counter');
+      result.counter = [counter.count];
+      click(counter, '.increment');
+      result.counter.push(counter.count);
+      reconnect(counter);
+      click(counter, '.increment');
+      result.counter.push(counter.count);
+      click(counter, '.decrement');
+      result.counter.push(counter.count);
+
+      document.querySelector('#result').textContent = JSON.stringify(result);
+    </script>
+  </body>
+</html>

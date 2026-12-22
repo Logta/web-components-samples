@@ -71,6 +71,9 @@
     *   Reactの複数バージョンが共存することによる依存関係の衝突。
     *   Vite設定の`dedupe`オプションによる解決方法。
 
+11. **[Vanilla版で1回のクリックが複数回処理される](./troubleshooting/vanilla-duplicate-event-listeners.md)**
+    *   `connectedCallback`と`render()`でのイベントリスナーの重複登録。
+
 ## 🗂️ New Project Documentation Structure
 
 ```
@@ -150,6 +153,7 @@ web-components-samples/
 
 - [#8: Dropdown イベント伝播問題](./troubleshooting/dropdown-event-propagation.md)
 - [#9: Dropdown disabled 属性問題](./troubleshooting/dropdown-disabled-attribute.md)
+- [#11: Vanilla 版のリスナー重複登録](./troubleshooting/vanilla-duplicate-event-listeners.md)
 
 ### スタイリング関連
 

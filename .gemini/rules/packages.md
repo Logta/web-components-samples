@@ -29,7 +29,8 @@ packages/vanilla/
 
 - **フレームワーク依存なし**: 純粋なWeb標準APIのみを使用
 - **属性監視**: `observedAttributes` で `count` 属性を監視
-- **イベント委譲**: Shadow Root にイベントリスナーを1つだけ登録し、クリックイベントを効率的に処理
+- **イベント委譲**: Shadow Root にイベントリスナーを1つだけ登録し、クリックイベントを効率的に処理（付け直しで重複しないよう `constructor` で登録）
+- **テスト**: `pnpm test`（`node --test`）。導入済みの Chrome で `test/listeners.html` を開いて確認する。Chrome の場所は `CHROME_PATH` で変更できる
 - **Shadow DOM**: スタイルとDOMのカプセル化
 
 ### コード例
@@ -42,6 +43,7 @@ class MyCounter extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
+    this.shadowRoot.addEventListener('click', this.handleClick.bind(this));
   }
 
   static get observedAttributes(): string[] {
@@ -50,7 +52,6 @@ class MyCounter extends HTMLElement {
 
   connectedCallback(): void {
     this.render();
-    this.shadowRoot.addEventListener('click', this.handleClick.bind(this));
   }
 
   private handleClick(event: Event): void {
